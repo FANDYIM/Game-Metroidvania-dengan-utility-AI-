@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3133b3eb0e6b9a54d8a7d380135fd076, type: 3}
+  m_Name: BOT
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyConfig
+  turnThreshold: 2
+  patrolSpeed: 1
+  groundCheckDistance: 0.7
+  wallCheckDistance: 0.5
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  chaseSpeed: 5
+  chaseRange: 25.4
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  meleeRange: 3.39
+  meleeDamage: 2
+  meleeCooldown: 1
+  rangedRange: 20
+  rangeDamage: 0
+  rangedCooldown: 0.5
+  projectilePrefab: {fileID: 3790616543384815727, guid: 281c34faca03df94885478b1c64913b9, type: 3}
+  projectileSpeed: 12
+  projectileLifetime: 3
+  rangedMoveSpeed: 2
+  stompRange: 36.85
+  stompJumpForce: 5
+  stompHoverDuration: 1
+  stompHoverHeight: 8
+  stompTrackingSpeed: 20
+  stompDropSpeed: 25
+  stompRadius: 2
+  stompDamage: 3
+  stompCooldown: 4
+  heavyRange: 6
+  heavyDamage: 5
+  heavyCooldown: 5
+  heavyDashSpeed: 25
+  heavyHitboxWidth: 1
+  heavyHitboxHeight: 2
+  knockbackDuration: 1
+  knockbackForce: 5

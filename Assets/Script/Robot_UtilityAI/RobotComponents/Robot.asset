@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 870b4e29798453b47b94348661c6d55a, type: 3}
+  m_Name: Robot
+  m_EditorClassIdentifier: Assembly-CSharp::RobotConfig
+  turnThreshold: 0.2
+  patrolSpeed: 3
+  groundCheckDistance: 0.7
+  wallCheckDistance: 0.5
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  chaseSpeed: 5
+  chaseRange: 13.27
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  meleeRange: 2.04
+  meleeDamage: 2
+  meleeCooldown: 1
+  rangedRange: 8.1
+  rangeDamage: 1
+  rangedCooldown: 1
+  projectilePrefab: {fileID: 279257736323476787, guid: 96b3d70aa8f9ee441a05dab53b214c3a, type: 3}
+  projectileSpeed: 12
+  projectileLifetime: 3
+  rangedMoveSpeed: 2
+  stompRange: 16.33
+  stompJumpForce: 10
+  stompHoverDuration: 1
+  stompHoverHeight: 4
+  stompTrackingSpeed: 5
+  stompDropSpeed: 25
+  stompRadius: 2
+  stompDamage: 3
+  stompCooldown: 4
+  heavyRange: 6
+  heavyDamage: 5
+  heavyCooldown: 5
+  heavyDashSpeed: 25
+  heavyHitboxWidth: 1
+  heavyHitboxHeight: 2
+  defendCooldown: 4
+  dodgeCooldown: 10
+  knockbackDuration: 0.2
+  knockbackForce: 30

@@ -30,10 +30,28 @@ public class Enemy : MonoBehaviour
    {
       StateMachine.Initialize(new PatrolState(this));
    }
-    private void Update() => StateMachine.CurrentState?.Update();
+    private void Update() 
+    {
+        if (DebugSettings.Instance != null && DebugSettings.Instance.Pause)
+        {
+            if (RB != null) RB.linearVelocity = Vector2.zero;
+            // Update State FSM tetap berjalan saat Pause agar nama state di UI tetap ter-update
+            // saat pemain mendekati/menjauhi musuh, tanpa musuh bergerak secara fisik.
+            StateMachine.CurrentState?.Update();
+            return;
+        }
+
+        StateMachine.CurrentState?.Update();
+    }
 
     private void FixedUpdate()
     {
+        if (DebugSettings.Instance != null && DebugSettings.Instance.Pause)
+        {
+            if (RB != null) RB.linearVelocity = Vector2.zero;
+            return;
+        }
+
         // Transisi Global: Menghindar dari serangan pemain
         // Berlaku di semua state kecuali saat sedang Dodge, RangedAttack, atau StompAttack
         if (StateMachine.CurrentState is not DodgeState 

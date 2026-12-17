@@ -61,8 +61,6 @@ public class RobotBrain : MonoBehaviour
         // Logika Interupsi (Interrupt)
         if (CurrentAction != null && !CurrentAction.IsFinished() && !CurrentAction.CanBeInterrupted())
         {
-            // Aksi baru HANYA bisa mengambil alih secara paksa jika ia adalah aksi Kritis (skor luar biasa tinggi >= 100)
-            // (Contoh: Menghindar dari serangan mematikan, atau Sekarat)
             if (highestScore < 100f)
             {
                 return; // Gagal menginterupsi, lanjutkan aksi saat ini
@@ -108,5 +106,18 @@ public class RobotBrain : MonoBehaviour
         if (isDamaged) return;
 
         CurrentAction?.OnAnimationFinished();
+    }
+
+    public float GetActionScore(string keyword)
+    {
+        if (availableActions == null) return 0f;
+        foreach (var action in availableActions)
+        {
+            if (action != null && action.GetType().Name.ToLower().Contains(keyword.ToLower()))
+            {
+                return action.EvaluateScore();
+            }
+        }
+        return 0f;
     }
 }

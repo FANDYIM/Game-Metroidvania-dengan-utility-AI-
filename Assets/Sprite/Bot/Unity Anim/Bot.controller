@@ -81,8 +81,7 @@ AnimatorState:
   m_Name: Bot_Landing
   m_Speed: 1
   m_CycleOffset: 0
-  m_Transitions:
-  - {fileID: -3697433224660649450}
+  m_Transitions: []
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
@@ -363,34 +362,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!1101 &-3697433224660649450
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 2
-    m_ConditionEvent: isStomping
-    m_EventTreshold: 0
-  - m_ConditionMode: 6
-    m_ConditionEvent: stompPhase
-    m_EventTreshold: 3
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 3410678331649929438}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0.75409836
-  m_HasExitTime: 0
-  m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
 --- !u!1102 &-2404691302320140958
 AnimatorState:
   serializedVersion: 6
@@ -629,7 +600,7 @@ AnimatorStateMachine:
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: 3410678331649929438}
-    m_Position: {x: 320, y: 0, z: 0}
+    m_Position: {x: 320, y: 20, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -4597571208128753174}
     m_Position: {x: 320, y: 80, z: 0}
@@ -657,7 +628,7 @@ AnimatorStateMachine:
   m_ChildStateMachines:
   - serializedVersion: 1
     m_StateMachine: {fileID: -2209220110981967483}
-    m_Position: {x: 320, y: -100, z: 0}
+    m_Position: {x: 1120, y: 920, z: 0}
   m_AnyStateTransitions: []
   m_EntryTransitions:
   - {fileID: -4703741118282062111}
@@ -666,7 +637,6 @@ AnimatorStateMachine:
   - {fileID: 2175874424575646245}
   - {fileID: -8934016014264775194}
   - {fileID: -46027494540542740}
-  - {fileID: 6413496970253426470}
   - {fileID: 585788990921988806}
   - {fileID: -5844954589118854622}
   - {fileID: -995126275411621015}
@@ -674,9 +644,9 @@ AnimatorStateMachine:
   - first: {fileID: -2209220110981967483}
     second: []
   m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: 50, y: 20, z: 0}
-  m_EntryPosition: {x: 50, y: 120, z: 0}
-  m_ExitPosition: {x: 800, y: 120, z: 0}
+  m_AnyStatePosition: {x: 1130, y: 890, z: 0}
+  m_EntryPosition: {x: 50, y: 250, z: 0}
+  m_ExitPosition: {x: 800, y: 250, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: 3410678331649929438}
 --- !u!1109 &502302917484137015
@@ -965,23 +935,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!1109 &6413496970253426470
-AnimatorTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: isStomping
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: -2209220110981967483}
-  m_DstState: {fileID: 0}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 1
 --- !u!1109 &6546864969278064744
 AnimatorTransition:
   m_ObjectHideFlags: 1

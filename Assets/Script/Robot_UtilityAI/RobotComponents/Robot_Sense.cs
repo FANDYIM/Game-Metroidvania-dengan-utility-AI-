@@ -66,6 +66,12 @@ public class Robot_Sense : MonoBehaviour
     {
         if (groundCheck == null || wallCheck == null || attackPoint == null || config == null) return;
 
+        if (!Application.isPlaying)
+            return;
+
+        if (!DebugSettings.Instance.ShowGizmo)
+            return;
+
         Gizmos.color = Color.red;
         Gizmos.DrawLine(groundCheck.position, groundCheck.position + Vector3.down * config.groundCheckDistance);
 

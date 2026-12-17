@@ -39,6 +39,7 @@ public class Player : MonoBehaviour
 
     //input
     public Vector2 moveInput;
+    public bool CanMove = false;
     public bool sprintPressed;
     public bool jumpPressed;
     public bool jumpReleased;
@@ -120,6 +121,9 @@ public class Player : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!CanMove)
+        return;
+
         if (currentState != null)
             currentState.FixedUpdate();
             

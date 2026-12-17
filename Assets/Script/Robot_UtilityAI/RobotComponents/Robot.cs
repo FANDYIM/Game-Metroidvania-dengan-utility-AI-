@@ -36,9 +36,30 @@ public class Robot : MonoBehaviour
       Brain.Initialize(this);
    }
    
-    private void Update() => Brain.UpdateBrain();
+    private void Update()
+    {
+        if (DebugSettings.Instance != null && DebugSettings.Instance.Pause)
+        {
+            if (RB != null) RB.linearVelocity = Vector2.zero;
+            // Evaluasi AI tetap berjalan saat Pause agar skor dan aksi di UI tetap ter-update
+            // saat pemain mendekati/menjauhi musuh, tanpa musuh bergerak secara fisik.
+            Brain.UpdateBrain();
+            return;
+        }
 
-    private void FixedUpdate() => Brain.FixedUpdateBrain();
+        Brain.UpdateBrain();
+    } 
+
+    private void FixedUpdate()
+    {
+        if (DebugSettings.Instance != null && DebugSettings.Instance.Pause)
+        {
+            if (RB != null) RB.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        Brain.FixedUpdateBrain();
+    }
 
     public void OnAnimationFinished() => Brain.OnAnimationFinished();
 

@@ -60,9 +60,15 @@ public class Enemy_Sense : MonoBehaviour
         return distance <= config.heavyRange;
     }
 
-    private void OnDrawGizmosSelected()
+    private void OnDrawGizmos()
     {
         if (groundCheck == null || wallCheck == null || attackPoint == null || config == null) return;
+
+        if (!Application.isPlaying)
+            return;
+
+        if (!DebugSettings.Instance.ShowGizmo)
+            return;
 
         Gizmos.color = Color.red;
         Gizmos.DrawLine(groundCheck.position, groundCheck.position + Vector3.down * config.groundCheckDistance);
